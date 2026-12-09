@@ -1,0 +1,133 @@
+
+Technical Flow:
+
+Analyze the GetOnlineOrdersList flow in this repository end-to-end, starting from API/Controllers/OrderSearchAdapterController.cs (the endpoint that invokes it), through Application/Services/OrderSearchAdapterService.cs, and into any downstream core/adapter calls, external service clients, or repositories it depends on (including request/response models under Core/Model/MyAccountOnlineOrders).
+Produce a complete technical document that includes:
+1.	Overview – purpose of the GetOnlineOrdersList operation and which business scenario(s) it serves.
+2.	Entry Point – HTTP route, verb, controller action signature, and input parameters/DTOs.
+3.	Step-by-step Flow – trace the call sequence from controller -> service -> core/business logic -> any external/integration calls (APIs, databases, Pub/Sub, etc.), noting each class/method involved with file paths.
+4.	Request/Response Contracts – describe GetOpOnlineOrderListRequest, GetOpOnlineOrdersRequest, GetOpOnlineOrderListResponse, and any mapping/transformation logic between them.
+5.	Business Rules & Validation – list any filtering, pagination, authorization, or data validation rules applied.
+6.	Error Handling – how exceptions, empty results, and failure scenarios are handled and returned to the caller.
+7.	Dependencies – external services, configuration, or feature flags this flow relies on.
+
+Output this as a single markdown document named GetOnlineOrdersList-Flow.md.
+
+BusinessOverview:
+
+Analyze the GetOnlineOrdersList flow in this repository (starting from API/Controllers/OrderSearchAdapterController.cs through Application/Services/OrderSearchAdapterService.cs and related models under Core/Model/MyAccountOnlineOrders), and produce a business-oriented document (not a technical/code walkthrough) that explains this functionality for non-technical stakeholders.
+The document should include:
+1.	Purpose – In plain language, what does this feature do and why does it exist (e.g., what customer/business need does retrieving online orders fulfill)?
+2.	Who Uses It – Which systems, applications, or user-facing features (e.g., My Account, Order History page) consume this capability.
+3.	What Information Is Involved – Describe, in business terms, what inputs are needed (e.g., customer/member ID, date range, order status) and what information is returned (e.g., order number, items, status, date), without referencing code-level field names.
+4.	Business Rules – Describe any filtering, eligibility, or display rules in plain language (e.g., "only orders from the last 2 years are shown" or "cancelled orders are excluded").
+5.	Process Flow (Narrative) – A simple step-by-step narrative of what happens when a request comes in, avoiding technical jargon (no method/class names).
+6.	Error/Exception Scenarios – What happens from a business perspective if something goes wrong (e.g., no orders found, invalid customer, service unavailable).
+7.	Dependencies/Related Systems – Other systems or teams this interacts with, described at a conceptual level.
+Avoid code snippets, method names, or file paths. Write for a business analyst or product owner audience. Output as GetOnlineOrdersList-BusinessOverview.md.
+
+Generate teh skill:
+
+Technical Prompt (for skill.md)
+Skill: Generate Technical Documentation for All API Endpoints
+Analyze every public endpoint in API/Controllers/OrderSearchAdapterController.cs and trace each one through Application/Services/OrderSearchAdapterService.cs, the Core layer, and any downstream adapters, external clients, or repositories it calls.
+For each endpoint, produce a section containing:
+1.	Endpoint – HTTP route, verb, and controller action name/signature.
+2.	Request/Response Contracts – all input/output DTOs with field names, types, and validation attributes.
+3.	Step-by-step Flow – full call sequence from controller → service → core/business logic → external integrations (APIs, DB, Pub/Sub, etc.), including file paths and method names.
+4.	Business Rules & Validation – filtering, pagination, authorization, and data validation logic applied.
+5.	Error Handling – exceptions, status codes, and failure scenarios.
+6.	Dependencies – external services, configuration, feature flags.
+7.	Sequence Diagram – Mermaid diagram of the call path.
+Output a single consolidated markdown document named OrderSearchAdapter-TechnicalReference.md, with one section per endpoint, in the order they appear in the controller.
+---
+2) Business Prompt (for skill.md)
+Skill: Generate Business-Oriented Documentation for All API Endpoints
+Analyze every public endpoint in API/Controllers/OrderSearchAdapterController.cs and the underlying flow through Application/Services/OrderSearchAdapterService.cs and related Core models.
+For each endpoint, produce a business-readable section (no code, method names, or file paths) containing:
+1.	Purpose – what business capability this endpoint provides and why it exists.
+2.	Who Uses It – consuming applications/features (e.g., My Account, Order History).
+3.	What Information Is Involved – inputs and outputs described in plain business terms.
+4.	Business Rules – eligibility, filtering, or display rules in plain language.
+5.	Process Flow (Narrative) – simple step-by-step explanation of what happens for a request.
+6.	Error/Exception Scenarios – what the business impact is if something fails (e.g., no orders found, service unavailable).
+7.	Dependencies/Related Systems – other teams/systems involved, at a conceptual level.
+Output a single consolidated markdown document named OrderSearchAdapter-BusinessOverview.md, with one section per endpoint, in the order they appear in the controller.
+
+
+
+
+
+Analyze the mentioned endpoints in skynet solution in sequence followed by the Eisenhower methods as well.
+
+Section Skynet endpoints:
+1. ItemWebService -> GetItemDataFromItemNumber
+2. OrderWebService -> GetCodesForDynamicData
+3. ApplicationWebService -> GetNotes
+4. OrderWebService -> ETSCreate
+5. OrderWebService -> CreateLinkedOrder
+
+provide the complete technical document that includes the below points.
+
+
+1.	Overview – purpose of the "Section Skynet endpoints" operation and which business scenario(s) it serves.
+2.	Entry Point – HTTP route, verb, "Section Skynet endpoints" action signature, and input parameters/DTOs.
+3.	Step-by-step Flow – trace the call sequence from "Section Skynet endpoints" -> business logic -> any external/integration calls (APIs, databases, queues etc.), note each class/method involved with file paths. -> service -> DataObjects 
+4.	Request/Response Contracts – describe desired out put, and any mapping/transformation logic between them. refer "Section Skynet endpoints"
+5.	Business Rules & Validation
+6.	Error Handling – how exceptions, empty results, and failure scenarios are handled and returned to the caller.
+7.	Dependencies – external services, configuration, or feature flags this flow relies on.
+
+Output this as a single markdown document named docs\rea\ClassicOMS-CreateLinkedOrder-Flow.md
+
+
+
+
+
+
+Analyze the mentioned endpoints in skynet solution in sequence followed by the Eisenhower methods as well.
+
+Section Skynet endpoints:
+1. ItemWebService -> GetItemDataFromItemNumber
+2. OrderWebService -> GetCodesForDynamicData
+3. ApplicationWebService -> GetNotes
+4. OrderWebService -> ETSCreate
+5. OrderWebService -> CreateLinkedOrder
+
+The document should refer the "docs\rea\ClassicOMS-CreateLinkedOrder-Flow.md" if exists and should include or consider below:
+
+1.	Purpose – In plain language, what does this feature do and why does it exist ?
+2.	Who Uses It – Which systems, applications, or user-facing features consume this capability.
+3.	What Information Is Involved – Describe, in business terms, what inputs are needed and what information is returned, without referencing code-level field names.
+4.	Business Rules – Describe any filtering, eligibility, or display rules in plain language.
+5.	Process Flow (Narrative) – A simple step-by-step narrative of what happens when a request comes in, avoiding technical jargon (no method/class names).
+6.	Error/Exception Scenarios – What happens from a business perspective if something goes wrong.
+7.	Dependencies/Related Systems – Other systems or teams this interacts with, described at a conceptual level.
+8. Add the sequence diagraam if possible.
+
+Avoid code snippets, method names, or file paths. Write for a business analyst or product owner audience. 
+Output as docs\rea\ClassicOMS-CreateLinkedOrder-BusinessOverview.md
+
+
+
+
+
+Act as a technical architect, Analyze catagorize and group all the rest and SOAP endpoints or any external call along with the detaild indepth business logic.
+in "Costco.OMS.Web" solution (Aspx pages and react appp) in sequence called in CreateCreditOrder or CreateLinkedOrder flow followed by 
+the Skynet methods as well. 
+
+Check default  the input if binary analysis is needed or not, If not. 
+Do not read the binaries or dll's do not try to build the projects, only perform the analysis based on the available code base.
+
+Create a seperate Section Skynet endpoints:
+provide the complete technical document that includes the below points.
+
+UI ergonomics - Note down the UI page name in sequence and mention the ergonomics business logic of the UI.
+Overview – purpose of the each endpoint operation and which business scenario(s) it serves.
+Entry Point – HTTP route, verb, "Section Skynet endpoints" action signature, and input parameters/DTOs.
+Step-by-step Flow – trace the call sequence from "Section Skynet endpoints" -> business logic -> any external/integration calls (APIs, databases, queues etc.), note each class/method involved with file paths. -> service -> DataObjects
+Request/Response Contracts – describe desired out put, and any mapping/transformation logic between them. refer "Section Skynet endpoints"
+Business Rules & Validation
+Error Handling – how exceptions, empty results, and failure scenarios are handled and returned to the caller.
+Dependencies – external services, configuration, or feature flags this flow relies on.
+Output this as a single markdown document named docs\rea\ClassicOMS-Costco.OMS.Web-Tech-Flow.md

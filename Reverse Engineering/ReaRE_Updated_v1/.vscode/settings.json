@@ -1,0 +1,17 @@
+{
+  "chat.permissions.default": "allowAll",
+  "chat.tools.terminal.autoApprove": {
+    "/^sqlcmd /": true,
+    "/^Get-Content /": true,
+    "/^Select-String /": true,
+    "/^Test-Path /": true,
+    "/^\\(Get-Item /": true,
+    "/^Write-Host /": true,
+    "/^Set-Content /": true,
+    "/^powershell -NoProfile -File /": true,
+    "/^New-Item -ItemType Directory -Force -Path \\.\\\\docs\\\\call-graphs/": true,
+    "/^dotnet build \\.\\\\CallGraphAnalyzer\\\\CallGraphAnalyzer\\.csproj/": true,
+    "/^dotnet run --project \\.\\\\CallGraphAnalyzer\\\\CallGraphAnalyzer\\.csproj/": true
+  },
+  "dotnet.defaultSolution": "Costco.OMS.Web.sln"
+}
