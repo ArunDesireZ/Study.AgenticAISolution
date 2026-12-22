@@ -1,0 +1,63 @@
+NationalBuying-Svc-PurchaseOrder - BUSINESS LOGIC (Use Case 7)
+Generated on: 2026-10-09 00:00 UTC
+
+This capability shows everything known about one purchase order when the user already has its number. It only reads information.
+
+======================================================================
+7. RETRIEVE PURCHASE ORDER DETAILS
+======================================================================
+
+Purpose
+Let a user or application open a single purchase order and see its full detail: general information, notes, payment terms and every item line.
+
+Who uses it
+Signed-in buyers, planners and other applications of the national buying system. A valid access pass is required.
+
+Information supplied
+- Purchase order number (required, whole number greater than zero)
+
+How it works
+1. The user supplies a purchase order number.
+2. The service records that the retrieval has started.
+3. The service gathers four groups of information: general information, notes, payment terms and item lines.
+4. If any group is present, the service returns all four groups; a group that does not exist is returned empty.
+5. The service records that the retrieval has finished and returns the answer with the message "Purchase order retrieval succeeded".
+
+What the answer contains
+- General information: order and master order numbers, description, key and order dates, shipping dates and details, status flags (inspected, completed, cancelled, revised, sensitive, returns available, call report, sample and invoice received), accounting dates, period and year, box number, paid status, buyer, vendor, location, source company, department, sold-to and processing vendors, SAP vendor number and cost center, size-scale header and audit details. Buyer, vendor, location and source company appear as identifiers, not names.
+- Notes: notes to the vendor, to the company and to the processor.
+- Payment terms: freight allowance, processing cost, amounts paid for merchandise, freight and processing, royalty, two unit rebates, receivable and payable discounts, terms, freight payment and receivable terms.
+- Item lines in line number order: style, description, colour, unit size, unit cost, unit and company selling prices, retail, master carton, weight, volume, company item number, quantity received and size-scale details.
+
+Rules
+- Only one purchase order is returned per request.
+- The number must be greater than zero (see the invalid number use case).
+- A purchase order that does not exist is handled by the "not found" use case.
+- Only the first notes record and the first payment record found are returned.
+- A group that does not exist is returned with blank or zero values rather than being left out.
+
+Calculation rules
+None. Values are returned as stored.
+
+Outcomes
+- Found: the user receives the full purchase order with the message "Purchase order retrieval succeeded".
+- Number not a whole number: the request is refused as a bad request.
+- Missing or invalid access pass: the request is refused as unauthorized.
+
+What is recorded
+- A log entry when the retrieval starts and when it finishes, with the purchase order number.
+- If the data store reports a non-zero code, that code is logged.
+- Nothing is changed in the purchase order information.
+
+Points to confirm with the business
+- Whether blank groups should be returned as blank objects or left out, because blank dates look like real dates (year 0001).
+- Whether names for buyer, vendor, location and source company should be returned as well as identifiers.
+- Whether every signed-in user may open every purchase order, since no role restriction is active.
+
+======================================================================
+8. RULES THAT APPLY TO EVERY CAPABILITY
+======================================================================
+
+- Answers use a common envelope: success flag, message, data, list of errors, status and a timestamp.
+- Each caller is limited to 100 requests per minute.
+- Purchase order information is read-only.

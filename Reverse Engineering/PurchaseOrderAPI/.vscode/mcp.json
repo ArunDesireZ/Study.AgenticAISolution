@@ -1,0 +1,27 @@
+{
+  "servers": {
+    "filesystem": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "${workspaceFolder}"
+      ]
+    },
+    "sqlserver": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@executeautomation/database-server",
+        "--${env:DB_PROVIDER}",
+        "--server", "${env:DB_SERVER}",
+        "--database", "${env:DB_DATABASE}",
+        "--user", "${env:DB_USER}",
+        "--password", "${env:DB_PASSWORD}"
+      ],
+      "envFile": "${workspaceFolder}/.vscode/database.env"
+    }
+  }
+}

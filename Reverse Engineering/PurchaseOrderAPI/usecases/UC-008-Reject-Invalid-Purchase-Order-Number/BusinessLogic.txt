@@ -1,0 +1,50 @@
+NationalBuying-Svc-PurchaseOrder - BUSINESS LOGIC (Use Case 8)
+Generated on: 2026-10-09 00:00 UTC
+
+This capability stops a request for purchase order details when the number given cannot be a real purchase order number.
+
+======================================================================
+8. REJECT INVALID PURCHASE ORDER NUMBER
+======================================================================
+
+Purpose
+Avoid pointless lookups and give the user a clear message when the purchase order number is zero or negative.
+
+Who uses it
+Anyone requesting the details of one purchase order.
+
+Information supplied
+- Purchase order number
+
+How it works
+1. The user supplies a purchase order number.
+2. If the number is zero or below, the service stops at once.
+3. The service answers with a "bad request" status, the message "Invalid purchase order number." and the code for an invalid number.
+4. Nothing is looked up and nothing is recorded.
+
+Rules
+- A purchase order number must be greater than zero.
+- A value that is not a whole number is refused earlier, by the general request checks, with a different "bad request" answer.
+- The access pass is checked before the number.
+
+Calculation rules
+None.
+
+Outcomes
+- Zero or negative number: "bad request" with the message and code above.
+- Number greater than zero: the request continues to the details lookup.
+
+What is recorded
+- Nothing. No log entry is written for a rejected number.
+
+Points to confirm with the business
+- Whether rejected numbers should be logged.
+- Whether the upper limit of valid numbers should be stated to the user.
+
+======================================================================
+9. RULES THAT APPLY TO EVERY CAPABILITY
+======================================================================
+
+- Answers use a common envelope: success flag, message, data, list of errors, status and a timestamp.
+- Each caller is limited to 100 requests per minute.
+- Purchase order information is read-only.

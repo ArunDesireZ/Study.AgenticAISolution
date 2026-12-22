@@ -1,0 +1,208 @@
+[
+    {
+        "solution": "NationalBuying-Svc-PurchaseOrder",
+        "sln_path": "..\\NationalBuying-Svc-PurchaseOrder.sln",
+        "projects": [
+            {
+                "project": "UnitTests",
+                "projectid": "NationalBuying-Svc-PurchaseOrder.UnitTests",
+                "csproj_path or btproj_path or proj_path": "..\\UnitTests\\UnitTests.csproj",
+                "project_folder": "..\\UnitTests",
+                "dependencies": {
+                    "project_refs": [
+                        "Costco.NationalApp.PurchaseOrder.Application.csproj",
+                        "Costco.NationalApp.PurchaseOrder.Domain.csproj",
+                        "Costco.NationalApp.PurchaseOrder.Infrastructure.csproj",
+                        "Costco.NationalApp.PurchaseOrder.Api.csproj"
+                    ],
+                    "packages": [
+                        "AutoFixture.AutoMoq",
+                        "coverlet.collector",
+                        "Microsoft.NET.Test.Sdk",
+                        "Moq",
+                        "ReportGenerator",
+                        "xunit",
+                        "xunit.runner.visualstudio",
+                        "Microsoft.EntityFrameworkCore.InMemory"
+                    ],
+                    "assembly_refs": []
+                },
+                "project-specs": {
+                    "SDK": "Microsoft.NET.Sdk",
+                    "TargetFramework": "net8.0",
+                    "Nullable": "enable",
+                    "IsTestProject": "true",
+                    "ProjectRefs": [
+                        "Costco.NationalApp.PurchaseOrder.Application.csproj",
+                        "Costco.NationalApp.PurchaseOrder.Domain.csproj",
+                        "Costco.NationalApp.PurchaseOrder.Infrastructure.csproj",
+                        "Costco.NationalApp.PurchaseOrder.Api.csproj"
+                    ],
+                    "Packages": [
+                        "AutoFixture.AutoMoq",
+                        "coverlet.collector",
+                        "Microsoft.NET.Test.Sdk",
+                        "Moq",
+                        "ReportGenerator",
+                        "xunit",
+                        "xunit.runner.visualstudio",
+                        "Microsoft.EntityFrameworkCore.InMemory"
+                    ],
+                    "AssemblyRefs": []
+                }
+            },
+            {
+                "project": "Costco.NationalApp.PurchaseOrder.Api",
+                "projectid": "NationalBuying-Svc-PurchaseOrder.Costco.NationalApp.PurchaseOrder.Api",
+                "csproj_path or btproj_path or proj_path": "..\\src\\Costco.NationalApp.PurchaseOrder\\Costco.NationalApp.PurchaseOrder.Api.csproj",
+                "project_folder": "..\\src\\Costco.NationalApp.PurchaseOrder",
+                "dependencies": {
+                    "project_refs": [
+                        "Costco.NationalApp.PurchaseOrder.Application.csproj",
+                        "Costco.NationalApp.PurchaseOrder.Domain.csproj",
+                        "Costco.NationalApp.PurchaseOrder.Infrastructure.csproj"
+                    ],
+                    "packages": [
+                        "Asp.Versioning.Mvc",
+                        "Cnblogs.IdentityModel.AspNetCore.OAuth2Introspection",
+                        "Costco.Merch.Foundation.AuthConfig",
+                        "Costco.Merch.Foundation.Cache",
+                        "Costco.Merch.Foundation.ExceptionHandling",
+                        "Costco.Merch.Foundation.Logger",
+                        "Swashbuckle.AspNetCore",
+                        "Swashbuckle.AspNetCore.Annotations"
+                    ],
+                    "assembly_refs": []
+                },
+                "project-specs": {
+                    "SDK": "Microsoft.NET.Sdk.Web",
+                    "TargetFramework": "net8.0",
+                    "Nullable": "enable",
+                    "IsTestProject": null,
+                    "ProjectRefs": [
+                        "Costco.NationalApp.PurchaseOrder.Application.csproj",
+                        "Costco.NationalApp.PurchaseOrder.Domain.csproj",
+                        "Costco.NationalApp.PurchaseOrder.Infrastructure.csproj"
+                    ],
+                    "Packages": [
+                        "Asp.Versioning.Mvc",
+                        "Cnblogs.IdentityModel.AspNetCore.OAuth2Introspection",
+                        "Costco.Merch.Foundation.AuthConfig",
+                        "Costco.Merch.Foundation.Cache",
+                        "Costco.Merch.Foundation.ExceptionHandling",
+                        "Costco.Merch.Foundation.Logger",
+                        "Swashbuckle.AspNetCore",
+                        "Swashbuckle.AspNetCore.Annotations"
+                    ],
+                    "AssemblyRefs": []
+                }
+            },
+            {
+                "project": "Costco.NationalApp.PurchaseOrder.Application",
+                "projectid": "NationalBuying-Svc-PurchaseOrder.Costco.NationalApp.PurchaseOrder.Application",
+                "csproj_path or btproj_path or proj_path": "..\\src\\Costco.NationalApp.PurchaseOrder.Application\\Costco.NationalApp.PurchaseOrder.Application.csproj",
+                "project_folder": "..\\src\\Costco.NationalApp.PurchaseOrder.Application",
+                "dependencies": {
+                    "project_refs": [
+                        "Costco.NationalApp.PurchaseOrder.Domain.csproj"
+                    ],
+                    "packages": [
+                        "Costco.Merch.Foundation.ExceptionHandling",
+                        "Costco.Merch.Foundation.Logger",
+                        "Dapper",
+                        "Microsoft.EntityFrameworkCore",
+                        "Microsoft.EntityFrameworkCore.Relational",
+                        "Swashbuckle.AspNetCore.SwaggerGen"
+                    ],
+                    "assembly_refs": []
+                },
+                "project-specs": {
+                    "SDK": "Microsoft.NET.Sdk",
+                    "TargetFramework": "net8.0",
+                    "Nullable": "enable",
+                    "IsTestProject": null,
+                    "ProjectRefs": [
+                        "Costco.NationalApp.PurchaseOrder.Domain.csproj"
+                    ],
+                    "Packages": [
+                        "Costco.Merch.Foundation.ExceptionHandling",
+                        "Costco.Merch.Foundation.Logger",
+                        "Dapper",
+                        "Microsoft.EntityFrameworkCore",
+                        "Microsoft.EntityFrameworkCore.Relational",
+                        "Swashbuckle.AspNetCore.SwaggerGen"
+                    ],
+                    "AssemblyRefs": []
+                }
+            },
+            {
+                "project": "Costco.NationalApp.PurchaseOrder.Domain",
+                "projectid": "NationalBuying-Svc-PurchaseOrder.Costco.NationalApp.PurchaseOrder.Domain",
+                "csproj_path or btproj_path or proj_path": "..\\src\\Costco.NationalApp.PurchaseOrder.Domain\\Costco.NationalApp.PurchaseOrder.Domain.csproj",
+                "project_folder": "..\\src\\Costco.NationalApp.PurchaseOrder.Domain",
+                "dependencies": {
+                    "project_refs": [],
+                    "packages": [
+                        "Costco.NationalApp.Dtos",
+                        "Microsoft.AspNetCore.Http.Abstractions"
+                    ],
+                    "assembly_refs": []
+                },
+                "project-specs": {
+                    "SDK": "Microsoft.NET.Sdk",
+                    "TargetFramework": "net8.0",
+                    "Nullable": "enable",
+                    "IsTestProject": null,
+                    "ProjectRefs": [],
+                    "Packages": [
+                        "Costco.NationalApp.Dtos",
+                        "Microsoft.AspNetCore.Http.Abstractions"
+                    ],
+                    "AssemblyRefs": []
+                }
+            },
+            {
+                "project": "Costco.NationalApp.PurchaseOrder.Infrastructure",
+                "projectid": "NationalBuying-Svc-PurchaseOrder.Costco.NationalApp.PurchaseOrder.Infrastructure",
+                "csproj_path or btproj_path or proj_path": "..\\src\\Costco.NationalApp.PurchaseOrder.Infrastructure\\Costco.NationalApp.PurchaseOrder.Infrastructure.csproj",
+                "project_folder": "..\\src\\Costco.NationalApp.PurchaseOrder.Infrastructure",
+                "dependencies": {
+                    "project_refs": [
+                        "Costco.NationalApp.PurchaseOrder.Application.csproj",
+                        "Costco.NationalApp.PurchaseOrder.Domain.csproj"
+                    ],
+                    "packages": [
+                        "Costco.Merch.Foundation.Cache",
+                        "Dapper",
+                        "Microsoft.EntityFrameworkCore",
+                        "Microsoft.EntityFrameworkCore.SqlServer",
+                        "Microsoft.EntityFrameworkCore.Relational",
+                        "Microsoft.Extensions.DependencyInjection.Abstractions",
+                        "Scrutor"
+                    ],
+                    "assembly_refs": []
+                },
+                "project-specs": {
+                    "SDK": "Microsoft.NET.Sdk",
+                    "TargetFramework": "net8.0",
+                    "Nullable": "enable",
+                    "IsTestProject": null,
+                    "ProjectRefs": [
+                        "Costco.NationalApp.PurchaseOrder.Application.csproj",
+                        "Costco.NationalApp.PurchaseOrder.Domain.csproj"
+                    ],
+                    "Packages": [
+                        "Costco.Merch.Foundation.Cache",
+                        "Dapper",
+                        "Microsoft.EntityFrameworkCore",
+                        "Microsoft.EntityFrameworkCore.SqlServer",
+                        "Microsoft.EntityFrameworkCore.Relational",
+                        "Microsoft.Extensions.DependencyInjection.Abstractions",
+                        "Scrutor"
+                    ],
+                    "AssemblyRefs": []
+                }
+            }
+        ]
+    }
+]

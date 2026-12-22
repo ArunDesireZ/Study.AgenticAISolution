@@ -1,0 +1,437 @@
+{
+  "_note": "Single root-level configuration for all agents. Paths are relative to the repo root. Registered agents: 'projectSpecs', 'dependencyGraph', 'database', 'readme', 'codeAnalysis', 'architecture', 'callGraph', 'usecases', 'scoring' and 'validator'; add other agents under 'agents'. 'common.context' drives python/agent_context.py (per-agent context.md under context).",
+  "common": {
+    "solutionDiscovery": {
+      "rootGlob": "*.sln",
+      "ifMultiple": "ask-user",
+      "fallbackGlob": "*.csproj",
+      "solutionNameSource": "file-name-without-extension"
+    },
+    "paths": {
+      "docsRoot": "docs",
+      "agentsRoot": ".github/agents",
+      "skillsRoot": ".agents/skills",
+      "pythonRoot": "python",
+      "solutionConfig": "solution.config.json",
+      "agentsConfig": "agents.config.json",
+      "sourceRoot": "src",
+      "sourceGlob": "src/**/*.cs",
+      "unitTestsRoot": "UnitTests",
+      "unitTestsGlob": "UnitTests/**/*.cs",
+      "appSettingsGlob": "appsettings*.json",
+      "vscodeDir": ".vscode",
+      "mcpConfig": ".vscode/mcp.json",
+      "databaseEnv": ".vscode/database.env",
+      "vscodeSettings": ".vscode/settings.json",
+      "pythonRequirements": "python/requirements.txt",
+      "auditDir": "docs/audit",
+      "auditLog": "docs/audit/audit_log.txt",
+      "reaAuditLog": "docs/audit/rea_agent_log.txt",
+      "specsDir": "docs/dependency-graphs",
+      "callGraphDir": "docs/call-graphs",
+      "architectureDir": "docs/architecture",
+      "architecturePromptDir": "docs/architecture-prompt",
+      "readmePromptDir": "docs/readme-prompt",
+      "readmeDir": "docs/readme",
+      "reaDir": "docs/rea",
+      "scoringDir": "docs/scoring",
+      "goldenSetDir": "docs/Golden_Set",
+      "goldenSetSourceDir": "docs/Golden_Set/_source",
+      "validatorDocDir": "docs/ValidatorDoc",
+      "validatorDocWorkDir": "docs/ValidatorDoc/_work",
+      "validationReportsDir": "docs/Validation_Reports",
+      "validationReportsWorkDir": "docs/Validation_Reports/_work",
+      "useCasesDir": "usecases",
+      "callGraphAnalyzerDir": "CallGraphAnalyzer"
+    },
+    "rules": {
+      "neverEditScripts": true,
+      "neverHandEditGeneratedJson": true,
+      "citeFilePathsForFacts": true
+    },
+    "context": {
+      "script": "python/agent_context.py",
+      "root": "context",
+      "fileName": "context.md",
+      "maxChangeLogEntries": 20,
+      "changeLogMarker": "CONTEXT-CHANGELOG",
+      "skipDirs": ["bin", "obj", ".git", ".vs", "node_modules", "TestResults"],
+      "excludeTopLevelDirs": ["CallGraphAnalyzer", "context", "python", "docs", "usecases", ".github", ".agents", ".vscode"]
+    },
+    "chainedAgents": {
+      "scoring": {
+        "agent": "scoring-agent",
+        "agentFile": ".github/agents/scoring-agent.agent.md",
+        "outputPattern": "docs/scoring/{SolutionName}.scoring.md"
+      }
+    }
+  },
+  "agents": {
+    "pipeline": {
+      "agent": { "file": ".github/agents/agent-pipeline.agent.md" },
+      "auditLog": "docs/audit/audit_log.txt",
+      "auditDir": "docs/audit",
+      "scanLocations": {
+        "projectSpecs": ["docs/dependency-graphs"],
+        "dependencyGraph": ["docs/dependency-graphs"],
+        "database": ["docs/*Database-Document.md"],
+        "callGraph": ["docs/call-graphs"],
+        "architecture": ["docs/architecture"],
+        "readme": ["docs/readme-prompt", "docs/readme"],
+        "usecases": ["usecases"],
+        "validator": ["docs/Golden_Set", "docs/ValidatorDoc", "docs/Validation_Reports"],
+        "scoring": ["docs/scoring"],
+        "rea": ["docs/rea", "docs/audit/rea_agent_log.txt"]
+      },
+      "excludeFromScan": ["audit_log.txt", ".env", "mcp.json", "appsettings*.json"]
+    },
+    "rea": {
+      "agent": { "file": ".github/agents/rea-binary-analysis-agent.agent.md" },
+      "outputDir": "docs/rea",
+      "settings": { "skipDirs": ["UnitTests"] },
+      "output": {
+        "glob": "docs/rea/*.md",
+        "techFlow": "docs/rea/{SolutionName}-Tech-Flow.md",
+        "businessOverview": "docs/rea/{SolutionName}-BusinessOverview.md",
+        "assembly": "docs/rea/{AssemblyName}.md",
+        "summary": "docs/rea/summary.md"
+      },
+      "logFile": "docs/audit/rea_agent_log.txt",
+      "mcpConfig": ".vscode/mcp.json",
+      "databaseEnv": ".vscode/database.env",
+      "portableNodeDir": ".tools/node",
+      "portableNodeActivate": ".tools/activate-node.ps1",
+      "skills": {
+        "techFlow": ".agents/skills/classic-tech-flow/SKILL.md",
+        "businessOverview": ".agents/skills/classic-business-overview/SKILL.md",
+        "managedArtifactInspector": ".agents/skills/binary-analysis/001-managed-artifact-inspector/SKILL.md",
+        "nativeBoundaryAnalyzer": ".agents/skills/binary-analysis/002-native-boundary-analyzer/SKILL.md",
+        "managedBuildComparator": ".agents/skills/binary-analysis/003-managed-build-comparator/SKILL.md",
+        "binaryDocGenerator": ".agents/skills/binary-analysis/004-binary-doc-generator/SKILL.md"
+      },
+      "templates": {
+        "assembly": ".agents/skills/binary-analysis/004-binary-doc-generator/assets/REA-Assembly-Document.md",
+        "summary": ".agents/skills/binary-analysis/004-binary-doc-generator/assets/REA-Summary-Document.md",
+        "businessOverview": ".agents/skills/classic-business-overview/assets/BusinessOverview-Template.md"
+      },
+      "inputs": {
+        "specsGlob": "docs/dependency-graphs/*_specs.json",
+        "databaseDocGlob": "docs/*Database-Document.md"
+      },
+      "contextAgent": "rea"
+    },
+    "projectSpecs": {
+      "agent": { "file": ".github/agents/project-specs-agent.agent.md" },
+      "skill": {
+        "file": ".agents/skills/project-specs-analysis/001-project-specs-runner/SKILL.md",
+        "references": [".agents/skills/project-specs-analysis/001-project-specs-runner/references/output-and-rules.md"]
+      },
+      "solutionConfig": "solution.config.json",
+      "script": "python/generate_solution_project_specs.py",
+      "output": "docs/dependency-graphs/{RepoName}_specs.json",
+      "contextAgent": "project-specs"
+    },
+    "dependencyGraph": {
+      "agent": { "file": ".github/agents/dependency-graph-agent.agent.md" },
+      "skill": {
+        "file": ".agents/skills/project-specs-analysis/002-dependency-graph-runner/SKILL.md",
+        "references": [".agents/skills/project-specs-analysis/002-dependency-graph-runner/references/output-and-rules.md"]
+      },
+      "projectSpecsScript": "python/generate_solution_project_specs.py",
+      "pythonRequirements": "python/requirements.txt",
+      "script": "python/draw_solution_project_dependency_graph.py",
+      "inputs": { "specs": "docs/dependency-graphs/{RepoName}_specs.json" },
+      "output": "docs/dependency-graphs/{RepoName}_dependency_graph.dot",
+      "contextAgent": "dependency-graph"
+    },
+    "database": {
+      "agent": { "file": ".github/agents/database-analysis-agent.agent.md" },
+      "skills": {
+        "schemaExtractor": ".agents/skills/database-analysis/001-db-schema-extractor/SKILL.md",
+        "routineAnalyzer": ".agents/skills/database-analysis/002-db-routine-analyzer/SKILL.md",
+        "docGenerator": ".agents/skills/database-analysis/003-database-doc-generator/SKILL.md"
+      },
+      "mcpConfig": ".vscode/mcp.json",
+      "vscodeSettings": ".vscode/settings.json",
+      "envFile": ".vscode/database.env",
+      "databaseKey": "DB_DATABASE",
+      "template": ".agents/skills/database-analysis/003-database-doc-generator/assets/DataBase-Document.md",
+      "output": "docs/{DatabaseName}-Database-Document.md",
+      "signature": {
+        "file": "context/database/schema-signature.txt",
+        "maxAgeMinutes": 30,
+        "query": "SELECT CONCAT(o.type_desc, '|', s.name, '.', o.name, '|', CONVERT(varchar(23), o.modify_date, 126)) AS sig FROM sys.objects o JOIN sys.schemas s ON s.schema_id = o.schema_id WHERE o.is_ms_shipped = 0 AND o.type IN ('U','V','FN','IF','TF','P') ORDER BY 1"
+      },
+      "contextAgent": "database"
+    },
+    "readme": {
+      "agent": { "file": ".github/agents/generate-readme-agent.agent.md" },
+      "skill": { "file": ".agents/skills/generate-readme-agent/Skill.md", "references": [] },
+      "solutionConfig": "solution.config.json",
+      "script": "python/generate_readme_prompts.py",
+      "template": ".agents/skills/generate-readme-agent/references/README_Generation_template.prompt.md",
+      "inputs": {
+        "specsGlob": "docs/dependency-graphs/*_specs.json",
+        "dependencyGraphGlob": "docs/dependency-graphs/*_dependency_graph.dot",
+        "databaseDocGlob": "docs/*Database-Document.md"
+      },
+      "promptOutput": "docs/readme-prompt/{SolutionName}.prompt.md",
+      "readmeDir": "docs/readme/{SolutionName}",
+      "readmeGlob": "*.README.md",
+      "contextAgent": "readme"
+    },
+    "codeAnalysis": {
+      "agent": { "file": ".github/agents/CodeAnalysisAgent.agent.md" },
+      "solutionConfig": "solution.config.json",
+      "skills": {
+        "repoScanner": ".agents/skills/code-analysis/001-repo-scanner/SKILL.md",
+        "dependencyAnalyzer": ".agents/skills/code-analysis/002-dependency-analyzer/SKILL.md",
+        "apiSurfaceExtractor": ".agents/skills/code-analysis/003-api-surface-extractor/SKILL.md",
+        "layerClassifier": ".agents/skills/code-analysis/004-layer-classifier/SKILL.md",
+        "docGenerator": ".agents/skills/code-analysis/005-architecture-doc-generator/SKILL.md"
+      },
+      "template": ".agents/skills/code-analysis/005-architecture-doc-generator/assets/ArchitectureTemplate.md",
+      "output": "docs/{ApiName}-Architecture.md",
+      "layerSuffixes": [".Api", ".Application", ".Domain", ".Infrastructure"],
+      "contextAgent": "code-analysis"
+    },
+    "architecture": {
+      "agent": {
+        "file": ".github/agents/generate-architecture-agent.agent.md"
+      },
+      "skill": {
+        "file": ".agents/skills/generate-architecture-agent/Skill.md",
+        "references": []
+      },
+      "templates": {
+        "architecture": ".agents/skills/generate-architecture-agent/references/template.md"
+      },
+      "script": "python/generate_architecture_prompts.py",
+      "scriptWorkingDirectory": "python",
+      "scriptArgs": ["--solution", "{SolutionName}", "--overwrite"],
+      "inputs": {
+        "specsGlob": "docs/dependency-graphs/*_specs.json",
+        "dependencyGraphGlob": "docs/dependency-graphs/*_dependency_graph.dot",
+        "databaseDocGlob": "docs/*Database-Document.md",
+        "databaseDocOptional": true
+      },
+      "output": "docs/architecture/{SolutionName}.architecture.md",
+      "createDirs": ["docs/architecture"],
+      "settings": {
+        "skipDirs": ["bin", "obj", ".git", ".vs", "node_modules", "TestResults"],
+        "specsProjectPathKeys": ["csproj_path or btproj_path or proj_path", "csproj_path or btproj_path", "csproj_path"],
+        "dotNodeFormat": "{solution}.{project}",
+        "layerHints": { "required": ["Api", "Application", "Infrastructure"], "anyOf": ["Domain", "Core"] },
+        "queryProjectPattern": "\\.Query\\b|\\.Queries\\b",
+        "applicationProjectSuffix": ".Application",
+        "handlersFolder": "Handlers",
+        "appSettingsPattern": "appsettings\\.json$",
+        "storedProcedureConstantPattern": "\\b(USP_\\w+|SP_\\w+)\\b",
+        "dataAccessPackages": ["Dapper", "Microsoft.EntityFrameworkCore.SqlServer"],
+        "sqlPackageKeywords": ["SqlClient", "EntityFrameworkCore.SqlServer"],
+        "messagingKeywords": {
+          "MSMQ": ["System.Messaging", "MSMQ"],
+          "Event Hubs": ["EventHubs"],
+          "Pub/Sub": ["PubSub", "Google.Cloud.PubSub"],
+          "Service Bus": ["ServiceBus"],
+          "BizTalk": ["BizTalk"]
+        },
+        "header": {
+          "sopVersion": "v2.0",
+          "status": "DRAFT — pending RE/SA verification",
+          "reviewer": "[TODO: Architect/Tech Lead name]",
+          "draftNotice": "This document was generated during Phase 0 Day-Zero inventory. All `[TODO]` and `[NOT FOUND]` markers must be resolved before this document is used as a grounding anchor for Phase 2 use-case analysis.",
+          "duplicateWarning": "This solution name has duplicate entries in the project specs file. Confirm with the repo team whether these are distinct solution files or stale entries before treating this architecture.md as authoritative."
+        }
+      },
+      "contextAgent": "architecture",
+      "chainScoringArtifactType": "architecture"
+    },
+    "callGraph": {
+      "agent": {
+        "file": ".github/agents/call-graph-analyzer-agent.agent.md"
+      },
+      "skill": {
+        "file": ".agents/skills/call-graph-analysis/001-callgraph-runner/SKILL.md",
+        "references": [
+          ".agents/skills/call-graph-analysis/001-callgraph-runner/references/output-and-rules.md"
+        ]
+      },
+      "templates": {},
+      "analyzerReadme": "CallGraphAnalyzer/README.md",
+      "analyzerProject": "CallGraphAnalyzer/CallGraphAnalyzer.csproj",
+      "analyzerDocs": "CallGraphAnalyzer/README.md",
+      "buildCommand": "dotnet build .\\CallGraphAnalyzer\\CallGraphAnalyzer.csproj",
+      "runCommand": "dotnet run --project .\\CallGraphAnalyzer\\CallGraphAnalyzer.csproj -- \"{TargetPath}\" \"{OutputPath}\"",
+      "targetPath": "{SolutionPath}",
+      "output": "docs/call-graphs/{SolutionName}.callgraph.json",
+      "batchOutputDir": "docs/call-graphs",
+      "createDirs": ["docs/call-graphs"],
+      "exitCodes": { "success": 0, "invalidUsage": 1, "batchPartialFailure": 2 },
+      "contextAgent": "callgraph",
+      "chainScoringArtifactType": "callgraph"
+    },
+    "usecases": {
+      "agent": {
+        "file": ".github/agents/usecase-generator-agent.agent.md"
+      },
+      "solution": {
+        "configFile": "solution.config.json",
+        "nameKey": "SolutionName"
+      },
+      "trigger": "generate-usecases",
+      "mcpServer": {
+        "name": "filesystem",
+        "configFile": ".vscode/mcp.json"
+      },
+      "skills": {
+        "identifier": ".agents/skills/usecase-generation/001-usecase-identifier/SKILL.md",
+        "flowTracer": ".agents/skills/usecase-generation/002-usecase-flow-tracer/SKILL.md",
+        "dataMapper": ".agents/skills/usecase-generation/003-usecase-data-mapper/SKILL.md",
+        "docGenerator": ".agents/skills/usecase-generation/004-usecase-doc-generator/SKILL.md"
+      },
+      "templates": {
+        "workingModel": ".agents/skills/usecase-generation/004-usecase-doc-generator/assets/UseCaseTemplate.md",
+        "feature": ".agents/skills/usecase-generation/004-usecase-doc-generator/assets/FeatureTemplate.md",
+        "reDetails": ".agents/skills/usecase-generation/004-usecase-doc-generator/assets/REDetailsTemplate.md",
+        "sequenceDiagrams": ".agents/skills/usecase-generation/004-usecase-doc-generator/assets/SequenceDiagramsTemplate.md",
+        "businessLogic": ".agents/skills/usecase-generation/004-usecase-doc-generator/assets/BusinessLogicTemplate.md"
+      },
+      "referenceSample": {
+        "folder": "usecases/uc8/output",
+        "files": ["UC8_Feature.md", "UC8_RE_Details.md", "UC8_Sequence_Diagrams.md"],
+        "optional": true
+      },
+      "inputs": {
+        "architectureDoc": {
+          "path": "docs/{ApiName}-Architecture.md",
+          "ifMissing": "Run analyze-architecture (CodeAnalysisAgent) first"
+        },
+        "callGraph": {
+          "configKey": "agents.callGraph.output",
+          "path": "docs/call-graphs/{SolutionName}.callgraph.json",
+          "ifMissing": "Run run-callgraph (call-graph-analyzer-agent) first"
+        },
+        "databaseDoc": {
+          "path": "docs/{DatabaseName}-Database-Document.md",
+          "ifMissing": "Run analyze-database (database-analysis-agent) first, or mark data details 'Not determined from source'"
+        },
+        "apiNameDefinition": ".github/agents/CodeAnalysisAgent.agent.md",
+        "callGraphSkill": ".agents/skills/call-graph-analysis/001-callgraph-runner/SKILL.md",
+        "sourceGlob": "src/**/*.cs"
+      },
+      "output": {
+        "root": "usecases",
+        "folderPattern": "{UC_ID}-{UC_SLUG}",
+        "idPrefix": "UC",
+        "idDigits": 3,
+        "idFormat": "UC-001",
+        "scenarioIdPattern": "{UC_ID}-S{n}",
+        "files": {
+          "feature": "Feature.md",
+          "reDetails": "RE_Details.md",
+          "sequenceDiagrams": "Sequence_Diagrams.md",
+          "businessLogic": "BusinessLogic.md"
+        },
+        "forbiddenPaths": ["usecases/input", "usecases/output", "usecases/README.md"],
+        "forbidCombinedCatalog": true
+      },
+      "settings": {
+        "controllersGlob": "src/**/Controllers/",
+        "repositoryGlobs": ["src/**/Infrastructure/Repositories/", "src/**/Infrastructure/Persistence/"],
+        "readFileKinds": ["*.cs", "*.csproj", "*.sln", "appsettings*.json", "*.md", "call-graph *.json"],
+        "skipDirs": ["bin", "obj", "TestResults", ".vs", ".git", "node_modules", "UnitTests"],
+        "unitTestsAllowedFor": "confirm expected behavior only",
+        "documentationOnlyEndpointsExcluded": ["Swagger/OpenAPI", "health checks"],
+        "crossCuttingScenarios": ["authentication/authorization", "rate limiting", "browser/transport security", "API versioning"],
+        "notDeterminedText": "Not determined from source",
+        "todoMarkerFormat": "[TODO:VERIFY:{path}:{what to check}]",
+        "dtoMetadataFields": ["property name", ".NET type", "nullability", "JSON/query/route name", "binding source", "validation attributes (with messages)", "default value", "mapped database column or stored-procedure parameter"]
+      },
+      "contextAgent": "usecases",
+      "chainScoringArtifactType": "usecase"
+    },
+    "scoring": {
+      "agent": {
+        "file": ".github/agents/scoring-agent.agent.md"
+      },
+      "solution": {
+        "configFile": "solution.config.json",
+        "nameKey": "SolutionName"
+      },
+      "trigger": "score-outputs",
+      "skills": {
+        "artifactLocator": ".agents/skills/scoring/001-artifact-locator/SKILL.md",
+        "rubricEvaluator": ".agents/skills/scoring/002-rubric-evaluator/SKILL.md",
+        "crossDocConsistencyChecker": ".agents/skills/scoring/003-cross-document-consistency-checker/SKILL.md",
+        "scoreAggregatorDocWriter": ".agents/skills/scoring/004-score-aggregator-doc-writer/SKILL.md"
+      },
+      "references": {
+        "rubric": ".agents/skills/scoring/004-score-aggregator-doc-writer/references/rubric.md",
+        "docTemplate": ".agents/skills/scoring/004-score-aggregator-doc-writer/references/ScoringDocumentTemplate.md",
+        "reDetailsTemplate": ".agents/skills/usecase-generation/004-usecase-doc-generator/assets/REDetailsTemplate.md"
+      },
+      "inputs": {
+        "_note": "useCaseGlob/useCaseFiles are derived from agents.usecases.output (root 'usecases', idPrefix 'UC', files Feature.md/RE_Details.md/Sequence_Diagrams.md/BusinessLogic.md) — keep both in sync if that pattern ever changes.",
+        "useCaseGlob": "usecases/UC-*/",
+        "useCaseFiles": ["Feature.md", "RE_Details.md", "Sequence_Diagrams.md", "BusinessLogic.md"],
+        "validatorReportGlobs": ["docs/ValidatorDoc/*_Validation_Report.json", "docs/Validation_Reports/*_Validation_Report.json"],
+        "endpointIndexPath": "docs/Golden_Set/endpoint-index.json",
+        "testProjectGlob": "UnitTests/**/*.cs",
+        "sourceGlob": "src/**/*.cs",
+        "configFileGlobs": ["appsettings*.json"]
+      },
+      "output": {
+        "dir": "docs/scoring",
+        "markdown": "docs/scoring/{SolutionName}.scoring.md",
+        "json": "docs/scoring/{SolutionName}.scoring.json",
+        "pdf": "docs/scoring/{SolutionName}.scoring.pdf",
+        "createDirs": ["docs/scoring"]
+      },
+      "script": {
+        "pdfExport": "convert_md_to_pdf.py",
+        "scriptWorkingDirectory": "python"
+      },
+      "contextAgent": "scoring"
+    },
+    "validator": {
+      "agent": { "file": ".github/agents/validator-agent.agent.md" },
+      "script": "python/validator_docx_tool.py",
+      "template": ".agents/skills/validator-agent/assets/Golden_Set_Template.docx",
+      "skills": {
+        "endpointDiscovery": ".agents/skills/validator-agent/001-endpoint-discovery/SKILL.md",
+        "goldenSetGenerator": ".agents/skills/validator-agent/002-golden-set-generator/SKILL.md",
+        "userStoryValidator": ".agents/skills/validator-agent/003-user-story-validator/SKILL.md"
+      },
+      "references": [
+        ".agents/skills/validator-agent/002-golden-set-generator/references/rules-json-schema.md",
+        ".agents/skills/validator-agent/002-golden-set-generator/references/rule-categories.md",
+        ".agents/skills/validator-agent/003-user-story-validator/references/report-json-schema.md"
+      ],
+      "pythonRequirements": "python/requirements.txt",
+      "inputs": {
+        "sourceRoot": "src",
+        "callGraphGlob": "docs/call-graphs/*.callgraph.json",
+        "databaseDocGlob": "docs/*Database-Document.md",
+        "useCaseGlobs": ["usecases/UC-*/BusinessLogic.md", "usecases/UC-*/RE_Details.md"]
+      },
+      "goldenSet": {
+        "indexFile": "docs/Golden_Set/endpoint-index.json",
+        "rulesGlob": "docs/Golden_Set/_source/*.rules.json",
+        "documentGlob": "docs/Golden_Set/*_Golden_Set_Rules.docx",
+        "sourceDir": "docs/Golden_Set/_source",
+        "rulesFilePattern": "docs/Golden_Set/_source/{METHOD}_{route-slug}.rules.json",
+        "documentPattern": "docs/Golden_Set/{METHOD}_{route-slug}_Golden_Set_Rules.docx",
+        "contextAgent": "validator-golden-set"
+      },
+      "reports": {
+        "workDir": "docs/ValidatorDoc/_work",
+        "storyDir": "docs/Validation_Reports",
+        "storyWorkDir": "docs/Validation_Reports/_work",
+        "jsonGlob": "docs/ValidatorDoc/*_Validation_Report.json",
+        "documentGlob": "docs/ValidatorDoc/*_Validation_Report.docx",
+        "contextAgent": "validator-reports"
+      }
+    }
+  }
+}

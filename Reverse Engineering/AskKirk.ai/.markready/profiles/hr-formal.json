@@ -1,0 +1,47 @@
+{
+  "name": "HR Formal",
+  "cover": {
+    "enabled": true,
+    "title": "{{filename}}",
+    "subtitle": "",
+    "author": "{{author}}",
+    "company": "{{company}}",
+    "date": "{{today}}",
+    "logo": ""
+  },
+  "branding": {
+    "primaryColor": "#1a3d7c",
+    "textColor": "#1f2933",
+    "fontHeading": "Georgia, 'Times New Roman', serif",
+    "fontBody": "Calibri, 'Segoe UI', Arial, sans-serif",
+    "fontSize": "11pt"
+  },
+  "header": {
+    "show": true,
+    "text": "Confidential"
+  },
+  "footer": {
+    "pageNumbers": true,
+    "text": ""
+  },
+  "layout": {
+    "pageSize": "A4",
+    "margin": "2.2cm",
+    "orientation": "portrait"
+  },
+  "options": {
+    "toc": false,
+    "tocDepth": 3,
+    "headingNumbers": false,
+    "codeTheme": "github",
+    "math": false,
+    "watermark": "",
+    "aiPolish": {
+      "enabled": false,
+      "provider": "openai",
+      "model": "",
+      "systemPrompt": "",
+      "temperature": 0.3
+    }
+  }
+}

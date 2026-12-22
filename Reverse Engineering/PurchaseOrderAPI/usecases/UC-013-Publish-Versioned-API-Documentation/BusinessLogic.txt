@@ -1,0 +1,55 @@
+NationalBuying-Svc-PurchaseOrder - BUSINESS LOGIC (Use Case 13)
+Generated on: 2026-10-09 00:00 UTC
+
+This capability publishes a readable, interactive description of the service so that other teams can learn how to call it.
+
+======================================================================
+13. PUBLISH VERSIONED API DOCUMENTATION
+======================================================================
+
+Purpose
+Let developers and partner teams discover the available capabilities, the information each needs, and the answers each returns, without reading the service's internals.
+
+Who uses it
+Developers and technical consumers of the service.
+
+Information supplied
+Nothing. The documentation is a web page and a machine-readable description.
+
+How it works
+1. The service publishes a web page and a machine-readable description of its capabilities for version 1.0.
+2. Capabilities are grouped as "1. Authentication" and "2. Purchase Orders", in that order.
+3. The description names the service as "Purchase Order Management API", gives a contact (API Support) and explains how to send the access pass.
+4. Every capability lists six details a caller is expected to send: accepted format, content format, a timestamp, the sending application, the user's email and a tracking identifier. These are shown as examples; the service does not use them.
+5. Standard answers are listed for bad request, unauthorized, forbidden, no content, too many requests and internal error.
+6. Whole-number inputs are shown as 32-bit numbers and decimals as decimals; inputs whose name ends in "id" or "code" get a default explanation.
+7. Calls use a version number in the address; version 1.0 is the default.
+
+Rules
+- The documentation is available in every environment, not only in development.
+- The purchase order capabilities belong to version 1.0; the access-pass capability has no version.
+- The six listed details are documentation only and are not enforced.
+- Supported versions are reported back to callers in each answer.
+
+Calculation rules
+None.
+
+Outcomes
+- The documentation page and description are available to anyone who can reach the service.
+
+What is recorded
+- Nothing. No business data is involved and no log entries are written.
+
+Points to confirm with the business
+- Whether the documentation should be visible in production.
+- Whether the six listed details should be enforced or removed from the description, since callers are told they are required.
+- Whether the "no content" answer should be described as "not found", as it is today.
+- Whether the access-pass capability should also be versioned.
+
+======================================================================
+14. RULES THAT APPLY TO EVERY CAPABILITY
+======================================================================
+
+- Answers use a common envelope: success flag, message, data, list of errors, status and a timestamp.
+- Each caller is limited to 100 requests per minute.
+- Purchase order information is read-only.

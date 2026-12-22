@@ -1,0 +1,72 @@
+NationalBuying-Svc-PurchaseOrder - BUSINESS LOGIC (Use Case 3)
+Generated on: 2026-10-09 00:00 UTC
+
+This capability lets a signed-in user or application look up purchase orders using optional search details. It only reads information.
+
+======================================================================
+3. SEARCH PURCHASE ORDERS BY FILTERS
+======================================================================
+
+Purpose
+Find the purchase orders that match whatever the user knows, and list a summary of each.
+
+Who uses it
+Signed-in buyers, planners and other applications of the national buying system. A valid access pass is required.
+
+Information supplied
+All optional:
+- Purchase order number
+- Master purchase order number
+- Item number
+- Buyer
+- Vendor
+- Receiving location (depot)
+- Source company
+- Part of the purchase order description
+- Part of the brand (item) description
+- Starting position and page size (see the paging use case)
+
+How it works
+1. The user enters any combination of search details.
+2. The service records that a search has started, with the details entered.
+3. The service finds purchase orders that match every detail entered; details left out are ignored.
+4. The matching orders are listed in purchase order number order.
+5. The service records that the search has finished, with the number of orders found, and returns the list with the message "Completed Purchase Order Search Operation".
+
+Rules
+- Every search detail is optional; when several are entered an order must match all of them.
+- Numbers must match exactly.
+- The item number matches if any item line of the order carries it.
+- Description and brand text match when they appear anywhere in the text; leading and trailing spaces are ignored and a blank entry counts as not entered.
+
+Calculation rules
+None at this level (see the summary use case).
+
+Outcomes
+- Orders found: the user receives the list with a success message.
+- Nothing found: see the "no matching orders" use case.
+- Invalid paging values: see the paging use case.
+- Missing or invalid access pass: see the authentication use case.
+
+What is recorded
+- A log entry when the search starts and when it finishes, with the details entered and the count found.
+- Nothing is changed in the purchase order information.
+
+Points to confirm with the business
+- Whether a minimum length should apply to the text searches, since they scan all orders.
+- Whether the location filter, which allows very large numbers, should match the smaller range the data store accepts.
+
+======================================================================
+4. RULES THAT APPLY TO EVERY CAPABILITY
+======================================================================
+
+- Answers use a common envelope: success flag, message, data, list of errors, status and a timestamp.
+- Each caller is limited to 100 requests per minute.
+- Purchase order information is read-only.
+
+======================================================================
+5. SECURITY OBSERVATIONS FOR THE BUSINESS
+======================================================================
+
+- Access passes are checked by an external identity service.
+- The check that a caller holds a required business role is not active, so any valid pass can search every purchase order.

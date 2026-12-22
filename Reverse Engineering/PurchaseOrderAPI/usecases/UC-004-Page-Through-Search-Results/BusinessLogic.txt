@@ -1,0 +1,54 @@
+NationalBuying-Svc-PurchaseOrder - BUSINESS LOGIC (Use Case 4)
+Generated on: 2026-10-09 00:00 UTC
+
+This capability lets the user choose how many purchase orders a search shows and where the list starts, so long results can be read page by page.
+
+======================================================================
+4. PAGE THROUGH SEARCH RESULTS
+======================================================================
+
+Purpose
+Keep search answers small and let the user move forward through a long list of matching purchase orders.
+
+Who uses it
+Signed-in buyers, planners and applications that run a purchase order search.
+
+Information supplied
+- Starting position: how many matching orders to skip (optional)
+- Page size: how many orders to show (optional)
+
+How it works
+1. The user may add a starting position and a page size to the search.
+2. If nothing is given, the list starts at the beginning and shows 10 orders.
+3. The service skips the requested number of orders in purchase order number order and returns the next page.
+
+Rules
+- The starting position cannot be below zero.
+- The page size must be greater than zero.
+- The page size cannot exceed 5000; a larger request is reduced to 5000.
+- Values that are not whole numbers are refused as a bad request.
+- The data store would also have used a page size of 50 when none is given, but the service always sends its own default of 10.
+
+Calculation rules
+- First order shown = starting position + 1, in purchase order number order.
+
+Outcomes
+- Valid values: the user receives that page of orders.
+- Invalid starting position or page size: the search fails with an internal error; the exact message and status still need to be confirmed.
+- Starting position past the last order: nothing is found, which is handled by the "no matching orders" use case.
+
+What is recorded
+- The search log entries described in the search use case. Nothing is changed in the purchase order information.
+
+Points to confirm with the business
+- Whether callers need to know the total number of matching orders; the data store computes it but the service does not return it.
+- Whether the default page size should be 10 or 50.
+- Whether invalid paging values should produce a clear "bad request" message instead of an internal error.
+
+======================================================================
+5. RULES THAT APPLY TO EVERY CAPABILITY
+======================================================================
+
+- Answers use a common envelope: success flag, message, data, list of errors, status and a timestamp.
+- Each caller is limited to 100 requests per minute.
+- Purchase order information is read-only.

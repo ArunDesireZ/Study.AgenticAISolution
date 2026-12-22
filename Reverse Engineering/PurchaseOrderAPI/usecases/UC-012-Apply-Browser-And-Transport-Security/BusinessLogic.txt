@@ -1,0 +1,56 @@
+NationalBuying-Svc-PurchaseOrder - BUSINESS LOGIC (Use Case 12)
+Generated on: 2026-10-09 00:00 UTC
+
+This capability protects the service's callers and their browsers: it adds protective settings to every answer, controls which web sites may call the service, and forces secure connections.
+
+======================================================================
+12. APPLY BROWSER AND TRANSPORT SECURITY
+======================================================================
+
+Purpose
+Reduce the risk of the service being abused through a web browser or an unprotected connection.
+
+Who uses it
+Every caller; the effect is most visible to web applications calling the service from a browser.
+
+Information supplied
+Nothing extra. The list of web sites allowed to call the service is part of the service's settings.
+
+How it works
+1. Every answer carries protective instructions for the browser: do not guess content types, never show the pages inside a frame, apply the older cross-site scripting filter, and send only limited information about where the request came from.
+2. When a web page from another site calls the service, the service allows it only if that site is on the approved list.
+3. Approved sites may use only read, create, update and delete calls, and may send only the access pass and content type information.
+4. The browser may remember the approval for 10 minutes.
+5. Requests made over an unsecured connection are redirected to the secure address.
+6. Outside the development environment, the service tells browsers to use only secure connections for one year, including for related sub-sites.
+
+Rules
+- Only sites on the approved list may call from a browser.
+- Other request details used elsewhere in the system, such as tracking and timestamp information, are not on the list of details a browser may send.
+- The secure-connection instruction is not sent in the development environment.
+- Errors and validation failures are handled first by shared company components, so that failures are returned in a consistent form.
+- Answers use the company's standard text layout with names starting in lower case.
+
+Calculation rules
+- The secure-connection instruction lasts 365 days.
+
+Outcomes
+- Approved site: the browser is allowed to proceed.
+- Other site: the browser blocks the call.
+- Unsecured request: it is redirected to the secure address.
+
+What is recorded
+- Nothing business-related. No log entries are written by this capability.
+
+Points to confirm with the business
+- The approved site list in the shipped settings contains an unsecured, placeholder-style address twice; the real list must be supplied per environment.
+- Whether the additional tracking and timestamp details should be allowed from browsers.
+- Whether the "preload" and "include sub-sites" secure-connection options are intended.
+
+======================================================================
+13. RULES THAT APPLY TO EVERY CAPABILITY
+======================================================================
+
+- Answers use a common envelope: success flag, message, data, list of errors, status and a timestamp.
+- Each caller is limited to 100 requests per minute.
+- Purchase order information is read-only.
