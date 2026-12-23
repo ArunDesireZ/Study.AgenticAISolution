@@ -1,0 +1,93 @@
+{
+  "_note": "Single root-level configuration for all agents. Paths are relative to the repo root. Registered agents: 'binaryAnalysis'; add other agents under 'agents'.",
+  "common": {
+    "solutionDiscovery": {
+      "rootGlob": "*.sln",
+      "ifMultiple": "ask-user",
+      "fallbackGlob": "*.csproj",
+      "solutionNameSource": "file-name-without-extension"
+    },
+    "paths": {
+      "docsRoot": "docs",
+      "agentsRoot": ".github/agents",
+      "skillsRoot": ".agents/skills"
+    },
+    "rules": {
+      "neverEditScripts": true,
+      "neverHandEditGeneratedJson": true,
+      "citeFilePathsForFacts": true
+    }
+  },
+  "agents": {
+    "binaryAnalysis": {
+      "agent": {
+        "file": ".github/agents/rea-binary-analysis-agent.agent.md"
+      },
+      "trigger": "analyze-binaries",
+      "mcpServer": {
+        "name": "rea",
+        "configFile": ".vscode/mcp.json"
+      },
+      "skills": {
+        "artifactInspector": ".agents/skills/binary-analysis/001-managed-artifact-inspector/SKILL.md",
+        "nativeBoundaryAnalyzer": ".agents/skills/binary-analysis/002-native-boundary-analyzer/SKILL.md",
+        "buildComparator": ".agents/skills/binary-analysis/003-managed-build-comparator/SKILL.md",
+        "docGenerator": ".agents/skills/binary-analysis/004-binary-doc-generator/SKILL.md"
+      },
+      "templates": {
+        "assembly": ".agents/skills/binary-analysis/004-binary-doc-generator/assets/REA-Assembly-Document.md",
+        "summary": ".agents/skills/binary-analysis/004-binary-doc-generator/assets/REA-Summary-Document.md"
+      },
+      "inputs": {
+        "targetDlls": {            
+          "Costco.OMS.Web": {
+            "solutionFile": "Costco.OMS.Web.sln",
+            "configuration": "Release",
+            "projectSelection": "managed project outputs listed by the solution; exclude copied dependencies",
+            "projectOutputTemplate": "src/{ProjectDirectory}/{ProjectOutputPath}/{AssemblyName}.dll"
+          },
+          "SkyNet": {
+            "solutionFile": "SkyNet.sln",
+            "configuration": "Release",
+            "projectSelection": "managed project outputs listed by the solution; exclude copied dependencies",
+            "projectOutputTemplate": "src/{ProjectDirectory}/{ProjectOutputPath}/{AssemblyName}.dll"
+          },
+          "Eisenhower": {
+            "solutionFile": "Eisenhower.sln",
+            "configuration": "Release",
+            "projectSelection": "managed project outputs listed by the solution; exclude copied dependencies",
+            "projectOutputTemplate": "src/{ProjectDirectory}/{ProjectOutputPath}/{AssemblyName}.dll"
+          }
+        },
+        "fallbackDlls": {
+          "Costco.OMS.Web": {
+            "solutionFile": "Costco.OMS.Web.sln",
+            "configuration": "Debug",
+            "projectSelection": "managed project outputs listed by the solution; exclude copied dependencies",
+            "projectOutputTemplate": "src/{ProjectDirectory}/{ProjectOutputPath}/{AssemblyName}.dll"
+          },
+          "SkyNet": {
+            "solutionFile": "SkyNet.sln",
+            "configuration": "Debug",
+            "projectSelection": "managed project outputs listed by the solution; exclude copied dependencies",
+            "projectOutputTemplate": "src/{ProjectDirectory}/{ProjectOutputPath}/{AssemblyName}.dll"
+          },
+          "Eisenhower": {
+            "solutionFile": "Eisenhower.sln",
+            "configuration": "Debug",
+            "projectSelection": "managed project outputs listed by the solution; exclude copied dependencies",
+            "projectOutputTemplate": "src/{ProjectDirectory}/{ProjectOutputPath}/{AssemblyName}.dll"
+          }
+        }
+      },
+      "output": "docs/rea/{AssemblyName}.md",
+      "summaryOutput": "docs/rea/summary.md",
+      "createDirs": ["docs/rea"],
+      "settings": {
+        "nodeVersionRange": "^22.19 || ^24.11 || >=26",
+        "notDeterminedText": "Not determined from source",
+        "staticOnly": true
+      }
+    }
+  }
+}

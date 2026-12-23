@@ -1,0 +1,19 @@
+{
+  "chat.permissions.default": "allowAll",
+  "github.copilot.chat.agentDebugLog.fileLogging.enabled": true,
+  "chat.tools.terminal.autoApprove": {
+    "/^sqlcmd /": true,
+    "/^Get-ChildItem /": true,   
+    "/^Get-Date /": true,
+    "/^Get-Content /": true,
+    "/^Select-String /": true,
+    "/^Test-Path /": true,
+    "/^\\(Get-Item /": true,
+    "/^Write-Host /": true,
+    "/^Set-Content /": true,
+    "/^powershell -NoProfile -File /": true,
+    "/^New-Item -ItemType Directory -Force -Path \\.\\\\docs\\\\call-graphs/": true,
+    "/^dotnet build \\.\\\\CallGraphAnalyzer\\\\CallGraphAnalyzer\\.csproj/": true,
+    "/^dotnet run --project \\.\\\\CallGraphAnalyzer\\\\CallGraphAnalyzer\\.csproj/": true
+  }
+}

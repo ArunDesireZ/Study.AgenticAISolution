@@ -1,0 +1,58 @@
+NationalBuying-Svc-PurchaseOrder - BUSINESS LOGIC (Use Case 2)
+Generated on: 2026-10-09 00:00 UTC
+
+This capability protects the access-pass service. When an application cannot prove its identity, it is refused and no pass is issued.
+
+======================================================================
+2. REJECT INVALID CLIENT CREDENTIALS
+======================================================================
+
+Purpose
+Make sure only applications that know the agreed client identifier and client secret can obtain an access pass.
+
+Who uses it
+Any application that asks for an access pass, whether legitimate or not.
+
+Information supplied
+- Client identifier
+- Client secret
+
+How it works
+1. The application sends its client identifier and client secret.
+2. The service compares each with the value it has been set up with.
+3. If either value differs, the service stops and answers that the credentials are invalid.
+4. If a value is missing or empty, the request is refused as a bad request before any comparison.
+5. No pass is built and nothing is stored.
+
+Rules
+- Both values must match exactly, including upper and lower case and spaces.
+- A missing or empty value is refused as a bad request.
+- There is no limit on the number of failed attempts other than the general request limit.
+
+Calculation rules
+None.
+
+Outcomes
+- The application receives an "unauthorized" answer with the message "Invalid client credentials".
+- If the application exceeds 100 requests in a minute it receives a "too many requests" answer instead.
+
+What is recorded
+- Nothing. No log entry is written and no failed-attempt counter is kept.
+
+Points to confirm with the business
+- Whether failed attempts should be logged or should block the caller after several tries.
+- If the shipped empty client credentials are not replaced in an environment, no application can obtain a pass there, because empty values are always refused.
+
+======================================================================
+3. RULES THAT APPLY TO EVERY CAPABILITY
+======================================================================
+
+- Answers use a common envelope: success flag, message, data, list of errors, status and a timestamp.
+- Each caller is limited to 100 requests per minute.
+- Purchase order information is read-only.
+
+======================================================================
+4. SECURITY OBSERVATIONS FOR THE BUSINESS
+======================================================================
+
+- Secrets are compared as plain text and failures are not recorded, so guessing attempts would leave no trace.

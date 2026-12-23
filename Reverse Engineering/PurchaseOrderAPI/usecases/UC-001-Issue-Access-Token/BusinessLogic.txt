@@ -1,0 +1,62 @@
+NationalBuying-Svc-PurchaseOrder - BUSINESS LOGIC (Use Case 1)
+Generated on: 2026-10-09 00:00 UTC
+
+This capability lets an approved application obtain a temporary access pass. It only checks the application's identity and issues a pass; it does not read or change any purchase order information.
+
+======================================================================
+1. ISSUE ACCESS TOKEN
+======================================================================
+
+Purpose
+Give a calling application a short-lived access pass that it can present when it later asks for purchase order information.
+
+Who uses it
+Any application that knows the service's client identifier and client secret. No prior sign-in is needed.
+
+Information supplied
+- Client identifier (required)
+- Client secret (required)
+
+How it works
+1. The application sends its client identifier and client secret.
+2. The service compares both with the values it has been set up with.
+3. When both match, the service builds an access pass holding a unique pass number and the permissions set up for the service.
+4. The service signs the pass with its signing key and sets it to expire one hour after issue.
+5. The service returns the pass, the pass type (Bearer) and the validity in seconds, with the message "Token generated successfully".
+
+Rules
+- Both values must match exactly.
+- If no signing key has been set up, a built-in default key is used.
+- The permissions on the pass are the ones set up for the service, separated by spaces.
+- Every pass gets a new unique pass number.
+
+Calculation rules
+- The pass expires one hour after issue.
+- The reported validity in seconds is the configured default duration in minutes (60 if none) multiplied by 60.
+
+Outcomes
+- Success: the application receives the pass, its type and its validity.
+- Anything else is covered by the use cases on rejected credentials and request limits.
+
+What is recorded
+- Nothing about business data. No specific log entry is written for this request.
+
+Points to confirm with the business
+- The reported validity comes from a cache setting while the real expiry is always one hour.
+- Whether passes issued here are meant to be accepted by the purchase order capabilities, which check passes with an external identity service.
+- Whether the shipped empty client credentials and built-in default signing key are always replaced in real environments.
+
+======================================================================
+2. RULES THAT APPLY TO EVERY CAPABILITY
+======================================================================
+
+- Answers use a common envelope: success flag, message, data, list of errors, status and a timestamp.
+- Each caller is limited to 100 requests per minute.
+- Purchase order information is read-only.
+
+======================================================================
+3. SECURITY OBSERVATIONS FOR THE BUSINESS
+======================================================================
+
+- This capability needs no prior sign-in, so protection depends on the secrecy of the client secret.
+- Shipped settings contain empty client credentials and a default signing key.

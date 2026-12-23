@@ -1,0 +1,51 @@
+NationalBuying-Svc-PurchaseOrder - BUSINESS LOGIC (Use Case 11)
+Generated on: 2026-10-09 00:00 UTC
+
+This capability protects the service from being overloaded by limiting how many requests it accepts each minute.
+
+======================================================================
+11. LIMIT REQUEST RATE
+======================================================================
+
+Purpose
+Keep the service available for everyone by refusing requests once a caller has made too many in a short time.
+
+Who uses it
+Every application calling the service; the limit applies to all capabilities, including the one that issues access passes.
+
+Information supplied
+Nothing extra.
+
+How it works
+1. Every request is counted against a group of callers.
+2. Each group may make 100 requests in any one-minute period.
+3. A request over the limit is refused at once; it is not held back and retried.
+4. When the minute ends the count starts again.
+
+Rules
+- The limit is 100 requests per minute per group.
+- The group is the signed-in user name when known; otherwise it is the address the caller used to reach the service. Because the count happens before the sign-in check, callers reaching the service by the same address currently share one group.
+- Requests over the limit are not queued.
+- The limit cannot be changed without changing the service.
+
+Calculation rules
+- Allowed requests in a minute = 100 minus the requests already made in that minute.
+
+Outcomes
+- Within the limit: the request continues as normal.
+- Over the limit: the caller receives a "too many requests" status with the plain text "Too many requests. Please try again later."
+
+What is recorded
+- Nothing. Refused requests are not logged.
+
+Points to confirm with the business
+- Whether the limit should be counted per application or per signed-in user instead of per address.
+- Whether 100 requests per minute is right for each capability, and whether it should be adjustable.
+- Whether refused requests should be logged.
+
+======================================================================
+12. RULES THAT APPLY TO EVERY CAPABILITY
+======================================================================
+
+- Answers use a common envelope: success flag, message, data, list of errors, status and a timestamp; the "too many requests" answer is plain text instead.
+- Purchase order information is read-only.

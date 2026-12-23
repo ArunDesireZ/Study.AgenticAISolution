@@ -1,0 +1,49 @@
+{{SOLUTION_NAME}} - BUSINESS LOGIC
+Generated on: {{GENERATED_ON}}
+
+{{INTRODUCTION}}
+
+======================================================================
+{{UC_NUMBER}}. {{UC_NAME_UPPERCASE}}
+======================================================================
+
+Purpose
+{{PURPOSE}}
+
+Who uses it
+{{USERS}}
+
+Information supplied
+{{INFORMATION_SUPPLIED}}
+
+How it works
+{{HOW_IT_WORKS}}
+
+Rules
+{{RULES}}
+
+Calculation rules
+{{CALCULATIONS}}
+
+Outcomes
+{{OUTCOMES}}
+
+What is recorded
+{{RECORDED}}
+
+Points to confirm with the business
+{{POINTS_TO_CONFIRM}}
+
+(One use case per file; keep the block above from the "=====" line to "Points to confirm with the business" once.)
+
+======================================================================
+{{SHARED_SECTION_NUMBER}}. RULES THAT APPLY TO EVERY CAPABILITY
+======================================================================
+
+{{SHARED_RULES}}
+
+======================================================================
+{{OBSERVATIONS_SECTION_NUMBER}}. SECURITY OBSERVATIONS FOR THE BUSINESS
+======================================================================
+
+{{OBSERVATIONS}}

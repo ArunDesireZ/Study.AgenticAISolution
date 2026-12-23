@@ -1,0 +1,55 @@
+NationalBuying-Svc-PurchaseOrder - BUSINESS LOGIC (Use Case 6)
+Generated on: 2026-10-09 00:00 UTC
+
+This capability describes what each line of a search result tells the user about a purchase order.
+
+======================================================================
+6. SUMMARIZE PURCHASE ORDER IN SEARCH RESULTS
+======================================================================
+
+Purpose
+Give the user enough information about each purchase order in a search result to recognise it and decide whether to open it.
+
+Who uses it
+Anyone running a purchase order search.
+
+Information supplied
+Nothing extra; the summary is built from the search results.
+
+How it works
+1. For each matching purchase order the service gathers its item lines.
+2. It adds up the cost and quantity over those lines and counts them.
+3. If the order has exactly one item line, the summary shows that line's item number and brand description.
+4. If the order has several lines, those two are left blank and the order is flagged so the user knows to open it for the item list.
+5. The service adds the buyer, vendor, source company and depot names or numbers, and the creation and last-change user and date.
+
+Rules
+- One summary line per purchase order.
+- Item number and brand description are shown only for single-line orders.
+- The "several lines" flag is set only when the order has more than one line.
+- A missing buyer, vendor, source company or depot leaves that value blank.
+
+Calculation rules
+- Total cost = for every item line, quantity received multiplied by unit cost, added together.
+- Total quantity = quantity received added together over all lines.
+- Item count = number of item lines.
+
+Outcomes
+- Each order appears with the values above.
+- An order with no item lines shows a count of zero and blank totals.
+
+What is recorded
+- Nothing beyond the search log entries. No purchase order information is changed.
+
+Points to confirm with the business
+- When the search uses an item number or brand text, whether totals should cover only the matching lines or the whole order; today only matching lines are counted.
+- How orders without item lines should show their totals (blank or zero).
+- Whether the depot number can exceed the range the summary can hold.
+
+======================================================================
+7. RULES THAT APPLY TO EVERY CAPABILITY
+======================================================================
+
+- Answers use a common envelope: success flag, message, data, list of errors, status and a timestamp.
+- Each caller is limited to 100 requests per minute.
+- Purchase order information is read-only.

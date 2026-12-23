@@ -1,0 +1,52 @@
+NationalBuying-Svc-PurchaseOrder - BUSINESS LOGIC (Use Case 5)
+Generated on: 2026-10-09 00:00 UTC
+
+This capability explains what the user sees when a search finds nothing.
+
+======================================================================
+5. REPORT NO MATCHING PURCHASE ORDERS
+======================================================================
+
+Purpose
+Tell the user clearly that no purchase order matched the search, without treating it as a system fault.
+
+Who uses it
+Anyone running a purchase order search.
+
+Information supplied
+The same search details as in the search use case.
+
+How it works
+1. The service looks for purchase orders matching the search.
+2. If none is found (including when the chosen page is past the last order), the service treats the search as unsuccessful with the message "Purchase order not found".
+3. The service records an error entry containing the message, the status and the search details.
+4. The user receives the status "no content".
+
+Rules
+- Finding nothing is reported as an unsuccessful result, not as an empty successful list.
+- The status used is "no content", which by its nature carries no message text; the user may therefore see an empty answer.
+
+Calculation rules
+None.
+
+Outcomes
+- The user receives a "no content" status.
+- The same applies whether the search details match nothing or the starting position is beyond the last order.
+
+What is recorded
+- An error log entry: "An error occurred while searching for Purchase Orders", with the message, status and the search details.
+- If the data store reports a non-zero code, a separate note of that code is logged.
+- Nothing is changed in the purchase order information.
+
+Points to confirm with the business
+- Whether "nothing found" should return a successful empty list, as the published description says, or "no content".
+- Whether the user should see the message text; a "no content" status normally hides it.
+- Whether an expected "nothing found" should be logged as an error.
+
+======================================================================
+6. RULES THAT APPLY TO EVERY CAPABILITY
+======================================================================
+
+- Answers use a common envelope: success flag, message, data, list of errors, status and a timestamp.
+- Each caller is limited to 100 requests per minute.
+- Purchase order information is read-only.

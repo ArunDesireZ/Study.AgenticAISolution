@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "rea": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.tools/node/npx.cmd",
+      "args": [
+        "-y",
+        "rea-agents@latest",
+        "mcp"
+      ]
+    }
+  }
+}

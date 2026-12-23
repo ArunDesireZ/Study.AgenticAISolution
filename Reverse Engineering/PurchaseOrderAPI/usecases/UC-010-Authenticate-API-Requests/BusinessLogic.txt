@@ -1,0 +1,64 @@
+NationalBuying-Svc-PurchaseOrder - BUSINESS LOGIC (Use Case 10)
+Generated on: 2026-10-09 00:00 UTC
+
+This capability decides who may read purchase order information. Every request must carry a valid access pass.
+
+======================================================================
+10. AUTHENTICATE API REQUESTS
+======================================================================
+
+Purpose
+Make sure that only signed-in applications and users can read purchase order information.
+
+Who uses it
+Every application calling the purchase order search and details capabilities. The central company identity service takes part by confirming each pass.
+
+Information supplied
+- The access pass, sent with every request.
+
+How it works
+1. The application sends its access pass with the request.
+2. The service asks the company identity service whether the pass is still valid.
+3. If it is valid, the request continues; the service also prints the details carried by the pass to its console.
+4. If the pass is missing, expired or not recognised, the request is refused as unauthorized.
+
+Rules
+- The search and details capabilities require a valid pass.
+- The capability that issues passes needs no pass.
+- No business role or permission level is checked: any valid pass gives access to every purchase order. The place where a role check would sit exists but is switched off.
+- A special build setting can remove the pass requirement completely.
+- The pass is checked before any purchase order information is touched.
+
+Calculation rules
+None.
+
+Outcomes
+- Valid pass: the request continues to the requested capability.
+- Missing, expired or unknown pass: the request is refused as unauthorized.
+
+What is recorded
+- Details carried by accepted passes are written to the console.
+- For refused passes, the error and the complete pass are written to the console.
+- No business data is created, changed or deleted.
+
+Points to confirm with the business
+- Which roles may read purchase orders; today none is enforced.
+- Whether passes issued by this service itself are meant to be accepted here, since validation is done by the identity service.
+- That the complete pass and its details should not be written to the console, because they could expose sensitive information.
+- What should happen when the identity service cannot be reached.
+
+======================================================================
+11. RULES THAT APPLY TO EVERY CAPABILITY
+======================================================================
+
+- Answers use a common envelope: success flag, message, data, list of errors, status and a timestamp.
+- Each caller is limited to 100 requests per minute.
+- Purchase order information is read-only.
+
+======================================================================
+12. SECURITY OBSERVATIONS FOR THE BUSINESS
+======================================================================
+
+- Complete access passes and their contents are printed to the console and could end up in logs.
+- Role checking is not active.
+- The build setting that disables the pass requirement must never be used in production.
